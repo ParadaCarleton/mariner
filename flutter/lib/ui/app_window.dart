@@ -301,6 +301,8 @@ class AppWindowState extends State<AppWindow> {
       activePanePane().selectAll();
     } else if (key == LogicalKeyboardKey.keyS && !shift) {
       _actionSelectPattern();
+    } else if (key == LogicalKeyboardKey.keyI && shift) {
+      activePanePane().invertSelection();
     } else if (key == LogicalKeyboardKey.keyI && !shift) {
       _actionProperties();
     } else if (key == LogicalKeyboardKey.comma && !shift) {
@@ -771,7 +773,6 @@ class AppWindowState extends State<AppWindow> {
 
   void _runCustomAction(CustomAction action, List<FsEntry> selection) {
     final pane = activePanePane();
-    final names = <String>[];
     setState(() {
       _commandOpen = true;
       _commandTitle = action.label;
@@ -781,7 +782,6 @@ class AppWindowState extends State<AppWindow> {
         onOutput: (line) async {
       if (!mounted) return;
       setState(() {
-        names.add(line);
         if (_commandLines.length > 500) _commandLines.removeAt(0);
         _commandLines.add(line);
       });
@@ -849,8 +849,6 @@ class AppWindowState extends State<AppWindow> {
       }
     });
   }
-
-  void _openLocationBar() => _openLocation();
 
   void _applyPrefsToPanes() {
     for (final tab in _tabs) {
