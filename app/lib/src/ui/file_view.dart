@@ -385,10 +385,7 @@ class _FileViewState extends State<FileView> {
   void _dropOn(FsEntry targetDir, FsEntry dragged) {
     if (targetDir.isDir && targetDir.path != dragged.path) {
       state.toast('Copying “${dragged.name}” into “${targetDir.name}”…');
-      state
-          .paste(destDir: targetDir.path)
-          .then((_) {})
-          .catchError((_) {});
+      state.copyEntriesTo(<FsEntry>[dragged], targetDir.path);
     }
   }
 

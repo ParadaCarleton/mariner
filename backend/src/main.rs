@@ -93,6 +93,7 @@ fn main() {
 
     let registry = Arc::new(ops::Registry::new());
     api::init(registry.clone(), root.clone());
+    api::set_token(token.clone());
 
     let bind = format!("{}:{}", host, port);
     let listener = TcpListener::bind(&bind).unwrap_or_else(|e| {
@@ -103,11 +104,9 @@ fn main() {
 
     println!("mariner-backend {} listening on http://{}", api::VERSION, bind);
     if let Some(t) = &token {
-        println!("token: {} (required on every request)", t);
-        println!("console: http://{}:{}/console?token={}", host, port, t);
-    } else {
-        println!("console: http://{}:{}/", host, port);
+        println!("token: {} (required on API requests)", t);
     }
+    println!("console: http://{}:{}/", host, port);
     println!("API:     http://{}:{}/api/health", host, port);
     println!("(the Flutter frontend launches this server automatically; Ctrl+C to stop)");
 

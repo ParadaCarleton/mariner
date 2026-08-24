@@ -24,6 +24,10 @@ pub fn init(registry: Arc<Registry>, root: Option<PathBuf>) {
     let _ = APP.set(Arc::new(AppContext { registry, root }));
 }
 
+pub fn set_token(token: Option<String>) {
+    crate::webui::set_token(token);
+}
+
 fn app() -> &'static AppContext {
     APP.get().expect("AppContext not initialized")
 }

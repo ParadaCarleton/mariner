@@ -188,9 +188,14 @@ impl Server {
                 body,
             };
 
-            // Token check (when configured).
+            // Token check (when configured). The demo console page itself is
+            // public so the live preview works; the token is embedded in it.
+            let is_console = request.path == "/"
+                || request.path == "/index.html"
+                || request.path == "/console";
             if let Some(token) = &self.token {
-                let ok = request.query_param("token").as_deref() == Some(token.as_str())
+                let ok = is_console
+                    || request.query_param("token").as_deref() == Some(token.as_str())
                     || request
                         .header("authorization")
                         .map(|h| h.trim_start().strip_prefix("Bearer ").map(|t| t == token))

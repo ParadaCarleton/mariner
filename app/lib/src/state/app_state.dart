@@ -449,6 +449,23 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Copy specific entries into a folder (used by drag & drop).
+  Future<void> copyEntriesTo(List<FsEntry> entries, String destDir) async {
+    if (entries.isEmpty) return;
+    final sources = entries.map((e) => e.path).toList();
+    final names = entries.map((e) => e.name).toList();
+    undo.push(UndoEntry(kind: 'copy', sources: sources, dest: destDir, names: names));
+    try {
+      await ops.start('/api/copy', <String, dynamic>{
+        'sources': sources,
+        'dest': destDir,
+        'conflict': prefs.conflictPolicy,
+      });
+    } on ApiException catch (e) {
+      toast(e.message);
+    }
+  }
+
   Future<void> copyToOtherPane() async {
     final other = otherPane;
     final entries = activePane.selectedEntries;

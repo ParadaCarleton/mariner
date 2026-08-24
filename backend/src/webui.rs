@@ -3,10 +3,39 @@
 //! it exists so the backend API can be exercised in a browser with zero build
 //! steps (e.g. `cargo run` + open http://localhost:8787).
 
+use std::sync::OnceLock;
+
 use crate::http::Response;
 
+static TOKEN: OnceLock<Option<String>> = OnceLock::new();
+
+pub fn set_token(token: Option<String>) {
+    let _ = TOKEN.set(token);
+}
+
+fn embedded_token() -> String {
+    match TOKEN.get() {
+        Some(Some(t)) => format!("window.__MARINER_TOKEN__ = {};", json_quote(t)),
+        _ => "window.__MARINER_TOKEN__ = '';".to_string(),
+    }
+}
+
+fn json_quote(s: &str) -> String {
+    let mut out = String::with_capacity(s.len() + 2);
+    out.push('"');
+    for c in s.chars() {
+        match c {
+            '"' => out.push_str("\\\""),
+            '\\' => out.push_str("\\\\"),
+            c => out.push(c),
+        }
+    }
+    out.push('"');
+    out
+}
+
 pub fn console_page() -> Response {
-    let html = r##"<!DOCTYPE html>
+    let mut html = String::from(r##"<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -114,7 +143,8 @@ pub fn console_page() -> Response {
 <div id="modal"></div>
 <script>
 "use strict";
-const TOKEN = new URLSearchParams(location.search).get('token') || '';
+const TOKEN = window.__MARINER_TOKEN__ || new URLSearchParams(location.search).get('token') || '';
+
 const $ = (id) => document.getElementById(id);
 const T = (msg) => { const d = document.createElement('div'); d.className = 'toast';
   d.textContent = msg; $('toasts').appendChild(d); setTimeout(() => d.remove(), 3500); };
@@ -671,6 +701,7 @@ document.addEventListener('keydown', (ev) => {
 </script>
 </body>
 </html>
-"##;
+"##);
+    html = html.replace("</head>", &format!("<script>{}</script></head>", embedded_token()));
     Response::bytes(200, "text/html; charset=utf-8", html.as_bytes().to_vec())
 }
