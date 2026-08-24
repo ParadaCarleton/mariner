@@ -71,6 +71,8 @@ Implemented and covered by the included tests:
 
 ## Run
 
+Requires **Flutter ≥ 3.27** (Dart ≥ 3.7).
+
 ```sh
 cd flutter
 flutter pub get      # no external packages; resolves the SDK only

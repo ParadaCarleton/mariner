@@ -4,7 +4,8 @@ publish_to: 'none'
 version: 0.1.0
 
 environment:
-  sdk: '>=3.4.0 <4.0.0'
+  # WithValues/ColorScheme.surfaceContainer* require Dart 3.7 (Flutter 3.27+).
+  sdk: '>=3.7.0 <4.0.0'
 
 # Zero external dependencies on purpose: everything needed (dart:io, Material
 # widgets, custom painters) ships with the SDK, so the app builds offline.
