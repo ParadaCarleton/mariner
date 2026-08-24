@@ -204,10 +204,10 @@ class SearchService {
     var entry = FsEntry(path: entity.path, name: _baseName(entity.path), kind: kind);
     try {
       final stat = await entity.stat();
-      if (stat.type == FileSystemEntityType.directory) {
-        entry = entry.copyWith(kind: EntryKind.directory);
-      } else if (entity is Link) {
+      if (entity is Link) {
         entry = entry.copyWith(kind: EntryKind.symlink);
+      } else if (stat.type == FileSystemEntityType.directory) {
+        entry = entry.copyWith(kind: EntryKind.directory);
       }
       entry = entry.copyWith(
         size: stat.size,

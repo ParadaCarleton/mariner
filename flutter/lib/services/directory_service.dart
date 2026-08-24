@@ -102,11 +102,11 @@ class DirectoryService extends ChangeNotifier {
     var entry = FsEntry(path: entity.path, name: _baseName(entity.path), kind: kind);
     try {
       final stat = await entity.stat();
-      if (stat.type == FileSystemEntityType.directory) {
-        entry = entry.copyWith(kind: EntryKind.directory);
-      } else if (stat.type == FileSystemEntityType.link ||
-          entity is Link) {
+      // Check the entity type first: stat() follows symlinks.
+      if (entity is Link) {
         entry = entry.copyWith(kind: EntryKind.symlink);
+      } else if (stat.type == FileSystemEntityType.directory) {
+        entry = entry.copyWith(kind: EntryKind.directory);
       } else if (stat.type == FileSystemEntityType.file) {
         entry = entry.copyWith(kind: EntryKind.file);
       }

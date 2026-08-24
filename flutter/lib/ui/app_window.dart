@@ -193,8 +193,9 @@ class AppWindowState extends State<AppWindow> {
       _tabs.removeAt(index);
       tab.dispose();
       if (_tabs.isEmpty) {
-        _tabs.add(TabEntry(
-            _tabCounter++, PaneController(services)));
+        final pane = PaneController(services);
+        _hookPane(pane);
+        _tabs.add(TabEntry(_tabCounter++, pane));
         _activeTab = 0;
       } else {
         if (_activeTab >= _tabs.length) _activeTab = _tabs.length - 1;
@@ -392,6 +393,7 @@ class AppWindowState extends State<AppWindow> {
     }
     if (_locationOpen) {
       setState(() => _locationOpen = false);
+      _refocusRoot();
       return KeyEventResult.handled;
     }
     if (activePanePane().selection.isNotEmpty) {
@@ -799,6 +801,7 @@ class AppWindowState extends State<AppWindow> {
 
   void _submitLocation(String text) {
     setState(() => _locationOpen = false);
+    _refocusRoot();
     final pane = activePanePane();
     final cwd = pane.location ?? homePath();
     final trimmed = text.trim();

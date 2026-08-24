@@ -228,8 +228,15 @@ class _BatchRenameDialogState extends State<_BatchRenameDialog> {
   String _find = '';
   String _replace = '';
   String _prefix = '';
+  final TextEditingController _startController = TextEditingController(text: '1');
   int _start = 1;
   int _digits = 3;
+
+  @override
+  void dispose() {
+    _startController.dispose();
+    super.dispose();
+  }
 
   List<String> _preview() {
     final out = <String>[];
@@ -307,7 +314,7 @@ class _BatchRenameDialogState extends State<_BatchRenameDialog> {
                     width: 110,
                     child: TextField(
                       decoration: const InputDecoration(labelText: 'Start at'),
-                      controller: TextEditingController(text: '$_start'),
+                      controller: _startController,
                       onChanged: (v) => setState(
                           () => _start = int.tryParse(v) ?? 1),
                     ),
@@ -438,27 +445,54 @@ Future<ArchiveChoice?> compressDialog(
 /// window can push the new view prefs into all panes.
 Future<void> showPreferences(BuildContext context, AppServices services,
     {VoidCallback? onChanged}) {
-  final prefs = services.prefs.prefs;
   return showDialog<void>(
     context: context,
-    builder: (context) => StatefulBuilder(
-      builder: (context, setState) {
-        final hidden = prefs.sidebarHidden;
-        final sections = <_Section>[
-          _Section('computer', 'Computer'),
-          _Section('recent', 'Recent'),
-          _Section('home', 'Home'),
-          _Section('documents', 'Documents'),
-          _Section('downloads', 'Downloads'),
-          _Section('music', 'Music'),
-          _Section('pictures', 'Pictures'),
-          _Section('videos', 'Videos'),
-          _Section('trash', 'Trash'),
-          _Section('bookmarks', 'Bookmarks'),
-          _Section('devices', 'Devices'),
-          _Section('tags', 'Tags'),
-        ];
+    builder: (context) =>
+        _PreferencesDialog(services: services, onChanged: onChanged),
+  );
+}
 
+class _PreferencesDialog extends StatefulWidget {
+  const _PreferencesDialog({required this.services, this.onChanged});
+  final AppServices services;
+  final VoidCallback? onChanged;
+
+  @override
+  State<_PreferencesDialog> createState() => _PreferencesDialogState();
+}
+
+class _PreferencesDialogState extends State<_PreferencesDialog> {
+  late final TextEditingController _terminal =
+      TextEditingController(text: widget.services.prefs.prefs.terminal);
+
+  @override
+  void dispose() {
+    _terminal.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final services = widget.services;
+    final onChanged = widget.onChanged;
+    final prefs = services.prefs.prefs;
+    final hidden = prefs.sidebarHidden;
+    final sections = <_Section>[
+      _Section('computer', 'Computer'),
+      _Section('recent', 'Recent'),
+      _Section('home', 'Home'),
+      _Section('documents', 'Documents'),
+      _Section('downloads', 'Downloads'),
+      _Section('music', 'Music'),
+      _Section('pictures', 'Pictures'),
+      _Section('videos', 'Videos'),
+      _Section('trash', 'Trash'),
+      _Section('bookmarks', 'Bookmarks'),
+      _Section('devices', 'Devices'),
+      _Section('tags', 'Tags'),
+    ];
+    return StatefulBuilder(
+      builder: (context, setState) {
         Widget toggle(String label, bool value, void Function(bool) onSet) {
           return SwitchListTile(
             dense: true,
@@ -496,9 +530,9 @@ Future<void> showPreferences(BuildContext context, AppServices services,
                   for (final section in sections)
                     toggle(section.label, !hidden.contains(section.id), (v) {
                       if (v) {
-                        hidden.remove(id);
+                        hidden.remove(section.id);
                       } else {
-                        hidden.add(id);
+                        hidden.add(section.id);
                       }
                     }),
                   const _GroupLabel('Features'),
@@ -514,7 +548,7 @@ Future<void> showPreferences(BuildContext context, AppServices services,
                           'Terminal command template (empty = auto-detect)',
                       hintText: 'gnome-terminal --working-directory=%d',
                     ),
-                    controller: TextEditingController(text: prefs.terminal),
+                    controller: _terminal,
                     onSubmitted: (v) {
                       prefs.terminal = v;
                       services.prefs.save();
@@ -532,8 +566,8 @@ Future<void> showPreferences(BuildContext context, AppServices services,
           ],
         );
       },
-    ),
-  );
+    );
+  }
 }
 
 class _GroupLabel extends StatelessWidget {

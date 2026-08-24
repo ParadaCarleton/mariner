@@ -10,3 +10,4 @@ pubspec.lock
 # IDE
 .idea/
 .vscode/
+linux/flutter/generated_plugins.cmake
