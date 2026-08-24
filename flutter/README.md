@@ -71,7 +71,9 @@ Implemented and covered by the included tests:
 
 ## Run
 
-Requires **Flutter ≥ 3.27** (Dart ≥ 3.7).
+Requires **Flutter ≥ 3.27** (Dart ≥ 3.7). Note: the Flutter SDK itself is
+**not available in the Debian/Ubuntu apt repositories** — install it with
+`sudo snap install flutter --classic` or the official tarball.
 
 ```sh
 cd flutter
@@ -81,6 +83,29 @@ flutter run -d linux
 
 or open a folder directly: `flutter run -d linux -- -v /home/me/projects`.
 (On other platforms: `flutter create --platforms=macos,windows .` first.)
+
+## Install with apt (Debian/Ubuntu)
+
+The app can be shipped (and installed) as a standard `.deb`:
+
+```sh
+# build toolchain + SDK (Flutter itself is not in apt)
+sudo apt install clang cmake ninja-build pkg-config libgtk-3-dev dpkg-dev
+sudo snap install flutter --classic
+
+flutter/packaging/deb/build-deb.sh
+
+# install the produced package
+sudo apt install ./mariner_0.1.0-1_amd64.deb
+```
+
+`apt` resolves the runtime dependencies (`libgtk-3-0`, `libegl1`, …) and
+recommends `ripgrep` for full-text search. The package installs the Flutter
+bundle under `/usr/lib/mariner`, a `mariner` launcher on `PATH`, the desktop
+entry, icons and AppStream metadata. See
+[`packaging/deb/README.md`](packaging/deb/README.md), including how to
+re-package an existing `flutter build linux --release` bundle without the
+SDK and how a PPA would give `apt install mariner` directly.
 
 ## Test
 

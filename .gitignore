@@ -4,3 +4,4 @@ node_modules/
 
 # node-gtk bundle / flatpak output
 dist/
+mariner_*.deb

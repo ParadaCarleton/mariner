@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.romgrk.Mariner</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <name>Mariner</name>
+  <summary>Browse and manage your files</summary>
+
+  <description>
+    <p>
+      Mariner is a desktop file manager that matches GNOME Files' look and
+      behavior, then adds the features Nautilus users have been asking for.
+      This version is written in Flutter with zero external dependencies.
+    </p>
+    <p>Features:</p>
+    <ul>
+      <li>Grid and list views with adjustable zoom, tabs and a dual-pane split view</li>
+      <li>Breadcrumb path bar, favorites sidebar, bookmarks and mounted volumes</li>
+      <li>Copy, move, rename, trash and delete with progress, cancellation and undo</li>
+      <li>Recursive search plus full-text (ripgrep) content search with filters</li>
+      <li>Quick Look previews, a command palette and fuzzy type-to-select</li>
+      <li>Interactive disk-usage sunburst, batch rename, extract &amp; compress</li>
+      <li>Custom actions, colored file tags and an operations queue</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">io.github.romgrk.Mariner.desktop</launchable>
+
+  <categories>
+    <category>Utility</category>
+    <category>System</category>
+    <category>FileManager</category>
+  </categories>
+
+  <provides>
+    <binary>mariner</binary>
+  </provides>
+
+  <url type="homepage">https://github.com/ParadaCarleton/mariner</url>
+  <url type="bugtracker">https://github.com/ParadaCarleton/mariner/issues</url>
+
+  <releases>
+    <release version="0.1.0" date="2026-08-24"/>
+  </releases>
+
+  <content_rating type="oars-1.1"/>
+</component>

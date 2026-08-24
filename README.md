@@ -37,7 +37,10 @@ This repository also contains a **Flutter rewrite of Mariner** in
 (browsing, tabs, dual pane, Quick Look, command palette, ripgrep search,
 disk-usage sunburst, tags, batch rename, extract & compress, custom actions,
 operations queue with undo/redo) targeting Linux/macOS/Windows desktop, with
-the original node-gtk implementation kept intact for reference. See
+the original node-gtk implementation kept intact for reference. The Flutter
+app is additionally packaged as a `.deb` for Debian/Ubuntu
+([`flutter/packaging/deb`](flutter/packaging/deb)) — note that the **Flutter
+SDK is not in apt**; only the built app is. See
 [`flutter/README.md`](flutter/README.md) for the status, divergences and build
 instructions. `flutter test` runs the unit + widget test suite.
 
