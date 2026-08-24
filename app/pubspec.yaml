@@ -1,0 +1,22 @@
+name: mariner
+description: "Mariner — a GNOME Files–style file manager built with Flutter and a Rust backend."
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+# The app deliberately has zero third-party dependencies: the UI is pure
+# Flutter SDK, and every filesystem operation goes through the Rust backend
+# (`../backend`) over a local HTTP API. That keeps `flutter pub get` working
+# fully offline and makes the frontend trivially portable.
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

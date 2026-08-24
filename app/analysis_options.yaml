@@ -1,0 +1,19 @@
+# Minimal analysis options (no external lints package, so `flutter pub get`
+# works offline).
+analyzer:
+  language:
+    strict-casts: false
+    strict-inference: false
+  errors:
+    invalid_annotation_target: ignore
+    dead_code: info
+
+linter:
+  rules:
+    - avoid_empty_else
+    - avoid_print
+    - cancel_subscriptions
+    - close_sinks
+    - prefer_final_fields
+    - unnecessary_brace_in_string_interps
+    - use_full_hex_values_for_flutter_colors

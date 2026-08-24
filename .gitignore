@@ -1,6 +1,14 @@
+# Rust
+backend/target/
+
+# Flutter / Dart
+app/.dart_tool/
+app/build/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/.packages
+
+# Misc
 node_modules/
 *.log
 .DS_Store
-
-# node-gtk bundle / flatpak output
-dist/

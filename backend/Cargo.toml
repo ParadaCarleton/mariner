@@ -1,0 +1,13 @@
+[package]
+name = "mariner-backend"
+version = "0.1.0"
+edition = "2021"
+description = "Mariner file manager backend — filesystem API server (zero dependencies)"
+license = "GPL-3.0-or-later"
+
+[[bin]]
+name = "mariner-backend"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 2
