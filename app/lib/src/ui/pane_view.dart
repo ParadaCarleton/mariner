@@ -29,12 +29,23 @@ class PaneView extends StatelessWidget {
           Positioned.fill(
             child: FileView(state: state, pane: pane),
           ),
-          if (pane.typeaheadQuery.isNotEmpty || pane.selectionCount > 0 || pane.searchingNow)
-            Positioned(
-              right: 10,
-              bottom: 10,
-              child: _FloatingPill(state: state, pane: pane),
-            ),
+          // The pill reflects pane-local state (selection / type-ahead /
+          // search), so it listens to the pane directly.
+          AnimatedBuilder(
+            animation: pane,
+            builder: (context, _) {
+              if (pane.typeaheadQuery.isEmpty &&
+                  pane.selectionCount == 0 &&
+                  !pane.searchingNow) {
+                return const SizedBox.shrink();
+              }
+              return Positioned(
+                right: 10,
+                bottom: 10,
+                child: _FloatingPill(state: state, pane: pane),
+              );
+            },
+          ),
         ],
       ),
     );

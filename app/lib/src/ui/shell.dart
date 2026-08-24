@@ -154,8 +154,8 @@ class _ShellState extends State<Shell> {
           bindings: buildShortcutBindings(state),
           child: Focus(
             autofocus: true,
-            child: ListenableBuilder(
-              listenable: state,
+            child: AnimatedBuilder(
+              animation: state,
               builder: (context, _) {
                 return Stack(
                   children: <Widget>[

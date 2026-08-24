@@ -28,6 +28,10 @@ flutter run -d linux
   deliberately small.
 - The frontend is **zero-package Flutter** (SDK only) — `dart:io` + Material.
   No `package:` imports are allowed; if you need one, discuss it first.
+- The codebase targets **Flutter ≥ 3.7 / Dart ≥ 2.19** (what `apt install
+  flutter` provides on Debian 12): no records, no switch expressions, no
+  `ListenableBuilder`, no `*WithDetails` drag APIs. Keep it that way — the
+  apt-installed SDK is a supported configuration.
 - `MARINER_BACKEND_URL` (+ `MARINER_BACKEND_TOKEN`) points the app at an
   external backend instead of spawning one; `MARINER_BACKEND_BIN` overrides
   the binary path.

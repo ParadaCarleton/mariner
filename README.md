@@ -129,6 +129,18 @@ flutter pub get
 flutter run -d linux
 ```
 
+Installing the Flutter SDK:
+
+- **Debian / Ubuntu via apt** — `sudo apt install flutter` (pulls the
+  matching Dart SDK as a dependency). Debian 12 (bookworm) ships Flutter
+  3.7 / Dart 2.19, which is the minimum version this codebase targets;
+  Debian 13 and Ubuntu 24.04 ship Flutter 3.19+ with Dart 3.x. Check
+  `apt-cache policy flutter` if in doubt. After installing, run
+  `flutter doctor` once, then follow the steps above.
+- **Upstream** — download the SDK archive from
+  <https://docs.flutter.dev/get-started/install/linux> and put `flutter` on
+  your `PATH`. Any Flutter ≥ 3.7 works; newer is better.
+
 Try the backend on its own:
 
 ```sh

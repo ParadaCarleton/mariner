@@ -18,6 +18,12 @@ class _PaletteItem {
   const _PaletteItem(this.label, this.icon, this.run, {this.hint});
 }
 
+class _Scored {
+  final double score;
+  final _PaletteItem item;
+  const _Scored(this.score, this.item);
+}
+
 class CommandPalette extends StatefulWidget {
   final AppState state;
   const CommandPalette({super.key, required this.state});
@@ -230,15 +236,15 @@ class _CommandPaletteState extends State<CommandPalette> {
   List<_PaletteItem> _filtered(List<_PaletteItem> items) {
     final q = _filter.trim().toLowerCase();
     if (q.isEmpty) return items;
-    final scored = <(double, _PaletteItem)>[];
+    final scored = <_Scored>[];
     for (final item in items) {
       final labelScore = fuzzyScore(q, item.label);
       final hintScore = item.hint == null ? 0.0 : fuzzyScore(q, item.hint!);
       final score = labelScore > hintScore ? labelScore : hintScore;
-      if (score > 0) scored.add((score, item));
+      if (score > 0) scored.add(_Scored(score, item));
     }
-    scored.sort((a, b) => b.$1.compareTo(a.$1));
-    return scored.map((s) => s.$2).toList();
+    scored.sort((a, b) => b.score.compareTo(a.score));
+    return scored.map((s) => s.item).toList();
   }
 
   @override

@@ -12,8 +12,8 @@ class MarinerApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListenableBuilder(
-      listenable: state,
+    return AnimatedBuilder(
+      animation: state,
       builder: (context, _) {
         return MaterialApp(
           title: 'Mariner',

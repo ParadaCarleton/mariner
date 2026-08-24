@@ -205,13 +205,13 @@ class _MetadataPreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final rows = <(String, String)>[
-      ('Name', entry.name),
-      ('Type', typeLabel(entry.mime)),
-      ('Size', entry.isDir ? 'Folder' : formatSize(entry.size)),
-      ('Modified', formatDate(entry.mtime)),
-      ('Permissions', entry.mode),
-      ('Location', entry.parentPath),
+    final rows = <_MetaRow>[
+      _MetaRow('Name', entry.name),
+      _MetaRow('Type', typeLabel(entry.mime)),
+      _MetaRow('Size', entry.isDir ? 'Folder' : formatSize(entry.size)),
+      _MetaRow('Modified', formatDate(entry.mtime)),
+      _MetaRow('Permissions', entry.mode),
+      _MetaRow('Location', entry.parentPath),
     ];
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -226,7 +226,7 @@ class _MetadataPreview extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 16),
-        for (final (label, value) in rows)
+        for (final row in rows)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 5),
             child: Row(
@@ -235,12 +235,12 @@ class _MetadataPreview extends StatelessWidget {
                 SizedBox(
                   width: 110,
                   child: Text(
-                    label,
+                    row.label,
                     style: TextStyle(fontSize: 12.5, color: scheme.onSurfaceVariant),
                   ),
                 ),
                 Expanded(
-                  child: Text(value, style: const TextStyle(fontSize: 12.5)),
+                  child: Text(row.value, style: const TextStyle(fontSize: 12.5)),
                 ),
               ],
             ),
@@ -248,4 +248,10 @@ class _MetadataPreview extends StatelessWidget {
       ],
     );
   }
+}
+
+class _MetaRow {
+  final String label;
+  final String value;
+  const _MetaRow(this.label, this.value);
 }

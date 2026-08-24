@@ -13,8 +13,8 @@ class PaneArea extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListenableBuilder(
-      listenable: tab,
+    return AnimatedBuilder(
+      animation: tab,
       builder: (context, _) => _build(context),
     );
   }

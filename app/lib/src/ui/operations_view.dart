@@ -132,23 +132,49 @@ class _OpTile extends StatelessWidget {
   String _label(OpInfo op) {
     final kind = op.kind;
     final status = op.status;
-    final base = switch (kind) {
-      'copy' => 'Copy',
-      'move' => 'Move',
-      'trash' => 'Move to trash',
-      'delete' => 'Delete',
-      'empty-trash' => 'Empty trash',
-      'search' => 'Search',
-      _ => kind,
-    };
-    final statusLabel = switch (status) {
-      'running' => 'Running',
-      'conflict' => 'Needs attention',
-      'done' => 'Finished',
-      'cancelled' => 'Cancelled',
-      'error' => 'Failed',
-      _ => status,
-    };
+    String base;
+    switch (kind) {
+      case 'copy':
+        base = 'Copy';
+        break;
+      case 'move':
+        base = 'Move';
+        break;
+      case 'trash':
+        base = 'Move to trash';
+        break;
+      case 'delete':
+        base = 'Delete';
+        break;
+      case 'empty-trash':
+        base = 'Empty trash';
+        break;
+      case 'search':
+        base = 'Search';
+        break;
+      default:
+        base = kind;
+    }
+    String statusLabel;
+    switch (status) {
+      case 'running':
+        statusLabel = 'Running';
+        break;
+      case 'conflict':
+        statusLabel = 'Needs attention';
+        break;
+      case 'done':
+        statusLabel = 'Finished';
+        break;
+      case 'cancelled':
+        statusLabel = 'Cancelled';
+        break;
+      case 'error':
+        statusLabel = 'Failed';
+        break;
+      default:
+        statusLabel = status;
+    }
     return '$base — $statusLabel';
   }
 

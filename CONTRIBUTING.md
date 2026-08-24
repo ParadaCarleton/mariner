@@ -14,6 +14,7 @@ cargo test
 cargo run -- --host 127.0.0.1 --port 8787 --root ~   # demo console at :8787
 
 # Frontend (zero-package Flutter)
+# install the SDK first if needed:  sudo apt install flutter   (Debian/Ubuntu)
 cd app
 flutter create --platforms=linux,macos,windows --org io.github.romgrk --project-name mariner .
 flutter pub get

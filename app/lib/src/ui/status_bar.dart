@@ -44,8 +44,8 @@ class StatusBar extends StatelessWidget {
                 style: TextStyle(fontSize: 11.5, color: scheme.onSurfaceVariant),
               ),
             const SizedBox(width: 12),
-            ListenableBuilder(
-              listenable: state.ops,
+            AnimatedBuilder(
+              animation: state.ops,
               builder: (context, _) {
                 final active = state.ops.activeOps;
                 return IconButton(

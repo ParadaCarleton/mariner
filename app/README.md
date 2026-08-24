@@ -22,7 +22,12 @@ fully offline and the code is easy to audit.
    export MARINER_BACKEND_URL=http://127.0.0.1:8787
    ```
 
-2. Generate the platform runners (one time) and run:
+2. Install the Flutter SDK if you don't have it — on Debian/Ubuntu:
+   `sudo apt install flutter` (Debian 12's Flutter 3.7 / Dart 2.19 is the
+   minimum supported; Debian 13 and Ubuntu 24.04 ship newer), or use the
+   upstream archive from <https://docs.flutter.dev/get-started/install/linux>.
+
+3. Generate the platform runners (one time) and run:
 
    ```sh
    cd app

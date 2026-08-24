@@ -408,8 +408,8 @@ class _FileViewState extends State<FileView> {
       },
       onSecondaryTapDown: (details) => _showBackgroundMenu(details.globalPosition),
       child: DragTarget<FsEntry>(
-        onWillAcceptWithDetails: (d) => d.data.isDir,
-        onAcceptWithDetails: (d) => _dropOn(d.data, d.data),
+        onWillAccept: (data) => data.isDir,
+        onAccept: (data) => _dropOn(data, data),
         builder: (context, candidates, rejected) => child,
       ),
     );
@@ -420,8 +420,8 @@ class _FileViewState extends State<FileView> {
     return Focus(
       focusNode: _focus,
       onKeyEvent: _handleKey,
-      child: ListenableBuilder(
-        listenable: pane,
+      child: AnimatedBuilder(
+        animation: pane,
         builder: (context, _) => _wrapBackground(_content(context)),
       ),
     );
@@ -516,8 +516,8 @@ class _GridTile extends StatelessWidget {
     );
 
     return DragTarget<FsEntry>(
-      onWillAcceptWithDetails: (d) => entry.isDir && d.data.path != entry.path,
-      onAcceptWithDetails: (d) => onDrop(entry, d.data),
+      onWillAccept: (data) => entry.isDir && data.path != entry.path,
+      onAccept: (data) => onDrop(entry, data),
       builder: (context, candidates, rejected) {
         return Draggable<FsEntry>(
           data: entry,
@@ -647,8 +647,8 @@ class _ListRow extends StatelessWidget {
     );
 
     return DragTarget<FsEntry>(
-      onWillAcceptWithDetails: (d) => entry.isDir && d.data.path != entry.path,
-      onAcceptWithDetails: (d) => onDrop(entry, d.data),
+      onWillAccept: (data) => entry.isDir && data.path != entry.path,
+      onAccept: (data) => onDrop(entry, data),
       builder: (context, candidates, rejected) {
         return Draggable<FsEntry>(
           data: entry,
