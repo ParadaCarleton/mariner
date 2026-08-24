@@ -1,0 +1,20 @@
+name: mariner
+description: "Mariner — a GNOME Files-style file manager, rewritten in Flutter."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+# Zero external dependencies on purpose: everything needed (dart:io, Material
+# widgets, custom painters) ships with the SDK, so the app builds offline.
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

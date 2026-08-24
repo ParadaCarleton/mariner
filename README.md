@@ -30,6 +30,17 @@ file tags, and a built-in disk analyzer on top.
   <!-- screenshot placeholder — drop docs/hero.png here -->
 </p>
 
+## Flutter rewrite
+
+This repository also contains a **Flutter rewrite of Mariner** in
+[`flutter/`](flutter/) — a zero-dependency Dart port of the same feature set
+(browsing, tabs, dual pane, Quick Look, command palette, ripgrep search,
+disk-usage sunburst, tags, batch rename, extract & compress, custom actions,
+operations queue with undo/redo) targeting Linux/macOS/Windows desktop, with
+the original node-gtk implementation kept intact for reference. See
+[`flutter/README.md`](flutter/README.md) for the status, divergences and build
+instructions. `flutter test` runs the unit + widget test suite.
+
 ## Why switch?
 
 You already know how to use Mariner: the sidebar, breadcrumbs, tabs, grid/list

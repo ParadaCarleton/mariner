@@ -1,0 +1,12 @@
+# Flutter/Dart build outputs
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+flutter/ephemeral
+pubspec.lock
+*.iml
+
+# IDE
+.idea/
+.vscode/
